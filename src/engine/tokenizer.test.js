@@ -3,6 +3,18 @@ import { tokenize } from "./tokenizer.js";
 test("return an empty list for empty text", () => {
   expect(tokenize("")).toEqual([]);
 });
-test("recognize a plus sign", () => {
-  expect(tokenize("+")).toEqual([{ type: "operator", value: "+" }]);
+test("Recognize operator signs", () => {
+  expect(tokenize("+-*/^")).toEqual([
+    { type: "operator", value: "+" },
+    { type: "operator", value: "-" },
+    { type: "operator", value: "*" },
+    { type: "operator", value: "/" },
+    { type: "operator", value: "^" },
+  ]);
+});
+test("Recognize parenthesis signs", () => {
+  expect(tokenize("()")).toEqual([
+    { type: "paren", value: "(" },
+    { type: "paren", value: ")" },
+  ]);
 });
